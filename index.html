@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude AI Studio Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Cargar configuración -->
+    <script src="api-config.js"></script>
+    <style>
+        :root {
+            --bg-primary: #18181b;
+            --bg-secondary: #27272a;
+            --bg-sidebar: #0f0f11;
+            --accent: #d97706;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border-color: #3f3f46;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-primary); color: var(--text-main); height: 100vh; display: flex; }
+
+        /* Sidebar */
+        .sidebar { width: 260px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 16px; }
+        .brand { color: #fbbf24; font-weight: 700; font-size: 1.1rem; margin-bottom: 20px; }
+        .nav-item { padding: 10px; cursor: pointer; color: var(--text-muted); transition: 0.2s; }
+        .nav-item:hover { background: var(--bg-secondary); color: white; border-radius: 6px; }
+
+        /* Main */
+        .main-container { flex: 1; display: flex; flex-direction: column; }
+        .chat-view { flex: 1; display: flex; flex-direction: column; padding: 20px; }
+        .messages-container { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+
+        /* Input Area */
+        .input-area { padding: 20px; background: var(--bg-secondary); border-radius: 12px; margin-top: 10px; }
+        textarea { width: 100%; background: none; border: none; color: white; resize: none; outline: none; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="brand"><i class="fa-solid fa-brain"></i> Claude AI Studio</div>
+        <div class="nav-item" onclick="location.reload()"><i class="fa-solid fa-plus"></i> Nuevo Chat</div>
+        <div class="nav-item" onclick="openSettings()"><i class="fa-solid fa-gear"></i> Configurar API</div>
+    </div>
+
+    <div class="main-container">
+        <div class="chat-view">
+            <div class="messages-container" id="messagesContainer">
+                <div class="message"><b>AI:</b> Hola, ¿en qué puedo ayudarte hoy? (Tu API está configurada con: <code>window.AI_CONFIG.baseUrl</code>)</div>
+            </div>
+            <div class="input-area">
+                <textarea id="chatInput" placeholder="Escribe un mensaje..."></textarea>
+                <button id="btnSend">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('btnSend').addEventListener('click', async () => {
+            const input = document.getElementById('chatInput');
+            const msg = input.value;
+            if(!msg) return;
+
+            // Simulación de llamada a API usando la config
+            console.log("Enviando a:", window.AI_CONFIG.baseUrl);
+            console.log("Usando Key:", window.AI_CONFIG.apiKey);
+
+            messagesContainer.innerHTML += `<div><b>Tú:</b> ${msg}</div>`;
+            input.value = '';
+
+            // Aquí iría tu fetch real a la API
+        });
+
+        function openSettings() {
+            const newKey = prompt("Introduce tu API Key:", window.AI_CONFIG.apiKey);
+            if(newKey) {
+                window.AI_CONFIG.apiKey = newKey;
+                alert("API Key actualizada.");
+            }
+        }
+    </script>
+</body>
+</html>
